@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f4f6f5;
+  --card: #ffffff;
+  --card-2: #eef1ef;
+  --ink: #111814;
+  --muted: #5b6660;
+  --line: #e0e5e2;
+  --accent: #0b7a52;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2f3ec;
+  --warn: #a35200;
+  --warn-soft: #fdf0df;
+  --danger: #c0262d;
+  --chart: #2a78d6;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0c100e;
+  --card: #151b18;
+  --card-2: #1e2622;
+  --ink: #eef3f0;
+  --muted: #9aa7a0;
+  --line: #28312c;
+  --accent: #35c78f;
+  --accent-ink: #04130c;
+  --accent-soft: #12301f;
+  --warn: #f0a860;
+  --warn-soft: #33240f;
+  --danger: #ff7b80;
+  --chart: #3987e5;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 16px stops iOS from zooming when a field is focused. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.rise {
+  animation: rise 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
